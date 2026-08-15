@@ -23,24 +23,29 @@ type Hog = {
 };
 
 const starterHogs: Hog[] = [
-  { id: 1, name: "Babe", weight: 400, specialty: "Pepperoni", greased: true, medal: "Blue ribbon contender", art: HOG_ART[0], temperament: "Quiet at the gate, quick in the ring." },
-  { id: 2, name: "Piggy Smallz", weight: 250, specialty: "Ribs", greased: false, medal: "Crowd favorite", art: HOG_ART[1], temperament: "Friendly, curious, and always first to snack." },
-  { id: 3, name: "Cher", weight: 325, specialty: "Ham", greased: true, medal: "Best in show 2025", art: HOG_ART[2], temperament: "Graceful under pressure with a show-ring strut." },
-  { id: 4, name: "Hog Rider", weight: 350, specialty: "Bacon", greased: false, medal: "Fastest feeder", art: HOG_ART[0], temperament: "Energetic, expressive, and very food motivated." },
-  { id: 5, name: "Porky", weight: 275, specialty: "Chops", greased: true, medal: "Most improved", art: HOG_ART[1], temperament: "Steady, sweet, and happiest in the shade." },
-  { id: 6, name: "Miss Piggy", weight: 300, specialty: "Sausage", greased: false, medal: "People's choice", art: HOG_ART[2], temperament: "A natural performer with impeccable timing." },
+  { id: 1, name: "Babe", weight: 2.0, specialty: "Being incredibly cute", greased: false, medal: "bronze", art: HOG_ART[0], temperament: "Quiet at the gate, quick to charm the crowd." },
+  { id: 2, name: "Porkchop", weight: 1.6, specialty: "Making friends", greased: true, medal: "silver", art: HOG_ART[1], temperament: "Friendly, curious, and first to greet a visitor." },
+  { id: 3, name: "Cherub", weight: 0.7, specialty: "Flying", greased: false, medal: "gold", art: HOG_ART[2], temperament: "Light on her feet with a show-ring strut." },
+  { id: 4, name: "Piggy smalls", weight: 5.1, specialty: "Rapping", greased: true, medal: "platinum", art: HOG_ART[0], temperament: "A natural performer with impeccable timing." },
+  { id: 5, name: "Trouble", weight: 1.7, specialty: "Racing", greased: true, medal: "gold", art: HOG_ART[1], temperament: "Energetic, expressive, and very food motivated." },
+  { id: 6, name: "Piglet", weight: 2.2, specialty: "Bravery and friendship", greased: false, medal: "silver", art: HOG_ART[2], temperament: "Steady, sweet, and happiest in the shade." },
+  { id: 7, name: "Peppa", weight: 3.7, specialty: "Being adventurous", greased: false, medal: "wood", art: HOG_ART[0], temperament: "Always ready to explore a new corner of the fair." },
+  { id: 8, name: "Truffle Shuffle", weight: 4.0, specialty: "Peeling oranges", greased: true, medal: "gold", art: HOG_ART[1], temperament: "Focused, clever, and excellent at finding snacks." },
+  { id: 9, name: "Bailey", weight: 2.3, specialty: "Finding truffles", greased: false, medal: "bronze", art: HOG_ART[2], temperament: "Patient and observant when the scent is right." },
+  { id: 10, name: "Galaxy Note", weight: 1.9, specialty: "Cuddling", greased: true, medal: "diamond", art: HOG_ART[0], temperament: "A soft-hearted favorite with a calm presence." },
+  { id: 11, name: "Leggo My Eggo", weight: 3.3, specialty: "Babysitting", greased: true, medal: "platinum", art: HOG_ART[1], temperament: "Reliable, attentive, and always on breakfast duty." },
+  { id: 12, name: "Augustus Gloop", weight: 4.1, specialty: "Making friends with ducks", greased: true, medal: "wood", art: HOG_ART[2], temperament: "Big personality, gentle manners, excellent company." },
 ];
 
 const sortHogs = (hogs: Hog[], sortBy: string) => [...hogs].sort((a, b) => {
-  if (sortBy === "weight-asc") return a.weight - b.weight;
-  if (sortBy === "weight-desc") return b.weight - a.weight;
-  if (sortBy === "name-desc") return b.name.localeCompare(a.name);
+  if (sortBy === "weight") return a.weight - b.weight;
+  if (sortBy === "name") return a.name.localeCompare(b.name);
   return a.name.localeCompare(b.name);
 });
 
 function HogCard({ hog, expanded, onToggle, onHide }: { hog: Hog; expanded: boolean; onToggle: () => void; onHide: () => void }) {
   return (
-    <article className={`hog-card ${expanded ? "hog-card--expanded" : ""}`} data-testid={`hog-card-${hog.id}`}>
+    <article className={`ui card hog-card ${expanded ? "hog-card--expanded" : ""}`} data-testid={`hog-card-${hog.id}`}>
       <button className="hog-card__main" type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={`details-${hog.id}`}>
         <div className="hog-card__image-wrap"><span className="card-seal" aria-hidden="true">H</span>
           <img src={hog.art} alt={`${hog.name}, a county fair show hog`} className="hog-card__image" />
@@ -52,10 +57,10 @@ function HogCard({ hog, expanded, onToggle, onHide }: { hog: Hog; expanded: bool
           <h2>{hog.name}</h2>
           <p className="specialty">Specialty: <strong>{hog.specialty}</strong></p>
           <div className="hog-card__meta"><span><Scale size={15} /> {hog.weight} lbs</span><span><Trophy size={15} /> {hog.medal}</span></div>
-          <span className="reveal-hint">{expanded ? "Close details" : "Pull card for details"}</span>
+          <span className="reveal-hint">{expanded ? "Close details" : "Toggle Details"}</span>
         </div>
       </button>
-      <button className="hide-button" type="button" onClick={onHide} aria-label={`Hide ${hog.name}`} title={`Hide ${hog.name}`}><EyeOff size={16} /> Hide</button>
+      <button className="hide-button" type="button" onClick={onHide} aria-label={`Hide ${hog.name}`} title={`Hide ${hog.name}`}><EyeOff size={16} /> Hide This Hog</button>
       {expanded && <div id={`details-${hog.id}`} className="hog-card__details"><strong>Ring notes</strong><p>{hog.temperament}</p><span className="detail-pill">{hog.greased ? "Ready for the grease class" : "Clean coat entry"}</span></div>}
     </article>
   );
@@ -64,8 +69,8 @@ function HogCard({ hog, expanded, onToggle, onHide }: { hog: Hog; expanded: bool
 export default function Home() {
   const [hogs, setHogs] = useState<Hog[]>(starterHogs);
   const [expandedId, setExpandedId] = useState<number | null>(null);
-  const [filter, setFilter] = useState("all");
-  const [sortBy, setSortBy] = useState("name-asc");
+  const [showGreased, setShowGreased] = useState(false);
+  const [sortBy, setSortBy] = useState("");
   const [name, setName] = useState("");
   const [weight, setWeight] = useState("");
   const [specialty, setSpecialty] = useState("");
@@ -73,9 +78,9 @@ export default function Home() {
   const [message, setMessage] = useState("");
 
   const visibleHogs = useMemo(() => {
-    const filtered = hogs.filter((hog) => filter === "all" || (filter === "greased" ? hog.greased : !hog.greased));
+    const filtered = hogs.filter((hog) => !showGreased || hog.greased);
     return sortHogs(filtered, sortBy);
-  }, [filter, hogs, sortBy]);
+  }, [hogs, showGreased, sortBy]);
 
   const addHog = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -91,7 +96,7 @@ export default function Home() {
     setMessage(`${trimmedName} is now on the fairground map.`);
   };
 
-  const resetHogs = () => { setHogs(starterHogs); setFilter("all"); setSortBy("name-asc"); setExpandedId(null); setMessage("The original fair entries are back on the board."); };
+  const resetHogs = () => { setHogs(starterHogs); setShowGreased(false); setSortBy(""); setExpandedId(null); setMessage("The original fair entries are back on the board."); };
 
   return (
     <div className="site-shell">
@@ -104,8 +109,8 @@ export default function Home() {
         <section className="board-layout" id="entries">
           <aside className="control-rail" aria-label="Entry board controls">
             <div className="rail-heading"><p className="eyebrow">The registry</p><h2>Entry<br /><span>board</span></h2><p className="rail-count"><strong>{visibleHogs.length}</strong> of {hogs.length} hogs showing</p></div>
-            <div className="control-group"><span className="tool-caption">Judge's tool 01</span><label htmlFor="greased-filter"><Filter size={15} /> Filter by coat</label><select id="greased-filter" value={filter} onChange={(e) => setFilter(e.target.value)}><option value="all">All entries</option><option value="greased">Greased hogs</option><option value="ungreased">Ungreased hogs</option></select></div>
-            <div className="control-group"><span className="tool-caption">Judge's tool 02</span><label htmlFor="sort-hogs"><Sparkles size={15} /> Sort entries</label><select id="sort-hogs" value={sortBy} onChange={(e) => setSortBy(e.target.value)}><option value="name-asc">Name, A–Z</option><option value="name-desc">Name, Z–A</option><option value="weight-asc">Weight, lightest</option><option value="weight-desc">Weight, heaviest</option></select></div>
+            <div className="control-group"><span className="tool-caption">Judge's tool 01</span><label htmlFor="greased-filter"><Filter size={15} /> Show Greased</label><input id="greased-filter" type="checkbox" checked={showGreased} onChange={() => setShowGreased((current) => !current)} /></div>
+            <div className="control-group"><span className="tool-caption">Judge's tool 02</span><label htmlFor="sort-hogs"><Sparkles size={15} /> Sort By</label><select id="sort-hogs" value={sortBy} onChange={(e) => setSortBy(e.target.value)}><option value="">Choose order</option><option value="weight">weight</option><option value="name">name</option></select></div>
             <button type="button" className="reset-button" onClick={resetHogs}><RotateCcw size={15} /> Reset board</button>
             <div className="rail-rule" /><p className="rail-note">Tap any card to read the ring notes. Hide a hog when you need a cleaner judging view.</p>
           </aside>

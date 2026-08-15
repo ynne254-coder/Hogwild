@@ -1,0 +1,5 @@
+body { margin: 0; font-family: Arial, sans-serif; }
+.hogwild-compat { padding: 1rem; }
+.ui.grid.container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ui.card { border: 1px solid #ddd; padding: 1rem; }
+@media (max-width: 600px) { .ui.grid.container { grid-template-columns: 1fr; } }
